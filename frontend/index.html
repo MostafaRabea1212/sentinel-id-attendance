@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel ID | منظومة الرصد الحيوي والتعرف على الوجه</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpolygon points='20,2 36,11 36,29 20,38 4,29 4,11' fill='%23070B14' stroke='%2306B6D4' stroke-width='3'/%3E%3Ccircle cx='20' cy='20' r='6' fill='none' stroke='%2310B981' stroke-width='2.6'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css?v=6" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Vertical App-Rail Navigation Sidebar -->
+    <aside class="nav-rail">
+      <div class="rail-brand">
+        <div class="hex-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" stroke="#06B6D4" stroke-width="2" fill="rgba(6,182,212,0.12)"/>
+            <circle cx="20" cy="18" r="5" stroke="#22D3EE" stroke-width="2"/>
+            <path d="M12 29c1.8-3.8 4.6-5.5 8-5.5s6.2 1.7 8 5.5" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="rail-title">
+          <strong>SENTINEL ID</strong>
+          <span>الرصد الحيوي</span>
+        </div>
+      </div>
+
+      <nav class="rail-links">
+        <button class="rail-item active" data-view="scanner" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="3.5"/>
+          </svg>
+          <span>الماسح المباشر</span>
+        </button>
+
+        <button class="rail-item" data-view="vault" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-linecap="round"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round"/>
+          </svg>
+          <span>خزنة الهويات</span>
+          <em class="rail-count" id="railCountVault">0</em>
+        </button>
+
+        <button class="rail-item" data-view="ledger" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round"/>
+          </svg>
+          <span>سجل الحضور</span>
+          <em class="rail-count" id="railCountLedger">0</em>
+        </button>
+
+        <button class="rail-item" data-view="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>الشيت والإعدادات</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="telemetry-mini">
+          <div class="tm-row">
+            <span>النموذج</span>
+            <code>YuNet+SFace</code>
+          </div>
+          <div class="tm-row">
+            <span>الثبات التلقائي</span>
+            <code id="railHold">4s</code>
+          </div>
+          <div class="tm-row">
+            <span>Google Sheet</span>
+            <code id="railSheetState">OFF</code>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main View Switcher -->
+    <main class="main-stage">
+      <!-- ==================== VIEW 1: LIVE SCANNER ==================== -->
+      <section class="view active" id="view-scanner">
+        <header class="hud-header">
+          <div class="hud-title-block">
+            <h1>محطة المسح والتعرف التلقائي</h1>
+            <p class="hud-sub">Hold Still 4s Auto-Scan · YuNet + SFace · Google Sheets Live Sync</p>
+          </div>
+          <div class="hud-toggles">
+            <select id="cameraSelect" class="cam-select hidden" aria-label="اختيار الكاميرا"></select>
+            <label class="switch-pill" title="تعرف تلقائي عند الثبات أمام الكاميرا">
+              <input type="checkbox" id="toggleAutoScan" checked />
+              <span class="switch-track"></span>
+              <span id="autoScanLabel">ثبات تلقائي (4 ث)</span>
+            </label>
+            <button id="btnFlipFeed" class="hud-btn-sm" type="button">عكس العدسة</button>
+            <span class="live-indicator" id="liveIndicator">
+              <i class="led"></i>
+              <span id="liveIndicatorText">جاري الاتصال...</span>
+            </span>
+          </div>
+        </header>
+
+        <!-- Active Session Command Strip: Group + Lecture + Sheet Status -->
+        <div class="hud-session-bar">
+          <div class="hs-item">
+            <label for="hudGroupSelect">المجموعة</label>
+            <select id="hudGroupSelect">
+              <option value="المجموعة 1">المجموعة 1</option>
+              <option value="المجموعة 2">المجموعة 2</option>
+              <option value="المجموعة 3">المجموعة 3</option>
+            </select>
+          </div>
+          <div class="hs-item">
+            <label for="hudLectureSelect">المحاضرة</label>
+            <select id="hudLectureSelect">
+              <option value="المحاضرة 1">المحاضرة 1</option>
+              <option value="المحاضرة 2">المحاضرة 2</option>
+              <option value="المحاضرة 3">المحاضرة 3</option>
+              <option value="المحاضرة 4">المحاضرة 4</option>
+              <option value="المحاضرة 5">المحاضرة 5</option>
+              <option value="المحاضرة 6">المحاضرة 6</option>
+              <option value="المحاضرة 7">المحاضرة 7</option>
+              <option value="المحاضرة 8">المحاضرة 8</option>
+              <option value="المحاضرة 9">المحاضرة 9</option>
+              <option value="المحاضرة 10">المحاضرة 10</option>
+              <option value="المحاضرة 11">المحاضرة 11</option>
+              <option value="المحاضرة 12">المحاضرة 12</option>
+            </select>
+          </div>
+          <button id="btnHudSheetPill" class="hs-sheet-btn" type="button">
+            <i class="hs-dot"></i>
+            <span id="hudSheetLabel">ربط Google Sheet</span>
+          </button>
+        </div>
+
+        <div class="scanner-arena">
+          <!-- Hero Centered Camera HUD -->
+          <div class="hud-viewport" id="hudViewport">
+            <video id="videoFeed" autoplay playsinline muted class="flipped"></video>
+            <canvas id="hudCanvas" class="flipped"></canvas>
+
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <div class="scan-laser hidden" id="scanLaser"></div>
+
+            <div class="hud-overlay-top">
+              <span class="hud-tag" id="tagFaceLock">LOCK: SEARCHING</span>
+              <span class="hud-tag mono" id="tagSessionHud">المجموعة 1 · المحاضرة 1</span>
+            </div>
+
+            <!-- 4-Second Stillness Progress HUD (sits cleanly above dock) -->
+            <div class="hud-hold-meter hidden" id="hudHoldMeter">
+              <div class="hm-top">
+                <span id="hmLabel">اثبت أمام العدسة للفحص التلقائي...</span>
+                <code id="hmTime">4.0s</code>
+              </div>
+              <div class="hm-track">
+                <div class="hm-fill" id="hmFill"></div>
+              </div>
+            </div>
+
+            <!-- Camera Fallback Overlay -->
+            <div class="hud-fallback hidden" id="hudFallback">
+              <div class="fb-badge">NO OPTICAL SIGNAL</div>
+              <h3>الكاميرا غير متصلة أو تم رفض الإذن</h3>
+              <p id="hudFallbackMsg">اسمح للمتصفح بالوصول إلى الكاميرا، أو استخدم خيار فحص صورة من الجهاز.</p>
+              <div class="fb-buttons">
+                <button id="btnReconnectCam" class="btn-cyan" type="button">إعادة فتح الكاميرا</button>
+                <label class="btn-ghost">
+                  فحص صورة من الجهاز
+                  <input type="file" id="fallbackIdentifyFile" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+
+            <!-- Floating Dual-Button Action Dock -->
+            <div class="floating-dock">
+              <button id="btnOpenEnroll" class="dock-btn dock-enroll" type="button">
+                <span class="dock-glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="dock-labels">
+                  <strong>تسجيل وجه جديد</strong>
+                  <small>شخص غير مسجل — احفظ اسمه وصورته</small>
+                </span>
+              </button>
+
+              <button id="btnRunIdentify" class="dock-btn dock-identify" type="button">
+                <span class="dock-glyph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="12" cy="12" r="8"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </span>
+                <span class="dock-labels">
+                  <strong>فحص فوري الآن</strong>
+                  <small>أو اثبت 4 ثوانٍ للتعرف التلقائي</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Slide-Over 1-Click Enrollment Panel -->
+          <div class="enroll-panel hidden" id="enrollPanel">
+            <div class="enroll-head">
+              <div>
+                <span class="eyebrow">INSTANT ENROLLMENT</span>
+                <h2>تسجيل هوية جديدة</h2>
+              </div>
+              <button id="btnCloseEnroll" class="close-x" type="button" aria-label="إغلاق">×</button>
+            </div>
+
+            <form id="enrollForm" class="enroll-form">
+              <div class="input-group">
+                <label for="enrollName">الاسم الكامل *</label>
+                <input id="enrollName" type="text" placeholder="أدخل اسم الشخص هنا..." autocomplete="off" required />
+              </div>
+              <div class="input-group">
+                <label for="enrollCode">الرقم التعريفي / الجامعي (اختياري)</label>
+                <input id="enrollCode" type="text" placeholder="مثال: BIT-482-09" autocomplete="off" />
+              </div>
+
+              <p class="diag-desc" style="margin-bottom: 4px;">
+                بفضل النموذج المدرب جاهزاً يكفي التقاط صورة واحدة واضحة لحفظ الهوية فوراً.
+              </p>
+
+              <button id="btnCaptureSubmit" class="btn-cyan full-w" type="submit">
+                التقاط الصورة وحفظ الهوية فوراً
+              </button>
+
+              <div class="divider-or"><span>أو</span></div>
+
+              <label class="btn-ghost full-w center-btn">
+                تسجيل الهوية من صورة محفوظة بالجهاز
+                <input type="file" id="enrollUploadFile" accept="image/*" hidden />
+              </label>
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Verdict Strip -->
+        <div class="verdict-strip hidden" id="verdictStrip"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: IDENTITY VAULT ==================== -->
+      <section class="view" id="view-vault">
+        <header class="view-header">
+          <div>
+            <span class="eyebrow">REGISTERED IDENTITIES</span>
+            <h1>خزنة الهويات المسجلة</h1>
+          </div>
+          <button class="btn-cyan" id="btnVaultAddNew" type="button">+ إضافة شخص جديد من الكاميرا</button>
+        </header>
+
+        <div class="vault-grid" id="vaultGrid">
+          <div class="empty-panel">
+            <h3>الخزنة فارغة حالياً</h3>
+            <p>انتقل إلى الماسح المباشر واضغط على «تسجيل وجه جديد» لحفظ أول هوية.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: ATTENDANCE LEDGER ==================== -->
+      <section class="view" id="view-ledger">
+        <header class="view-header">
+          <div>
+            <span class="eyebrow">AUTOMATED ATTENDANCE & GOOGLE SHEETS</span>
+            <h1>سجل الحضور الآلي</h1>
+          </div>
+          <div class="header-actions">
+            <select id="ledgerGroupFilter" class="cam-select" aria-label="تصفية بالمجموعة">
+              <option value="">كل المجموعات</option>
+            </select>
+            <input type="search" id="ledgerSearch" class="dark-search" placeholder="ابحث بالاسم أو المحاضرة..." />
+            <button id="btnSyncLedgerSheet" class="btn-ghost" type="button">مزامنة Google Sheet</button>
+            <a href="/api/attendance/export" class="btn-cyan" download>تحميل CSV</a>
+            <button id="btnWipeLedger" class="btn-danger-outline" type="button">مسح السجل</button>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table class="dark-table">
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الكود</th>
+                <th>المجموعة</th>
+                <th>المحاضرة</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>التطابق</th>
+                <th>Google Sheet</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTbody">
+              <tr>
+                <td colspan="8" class="empty-cell">لا توجد سجلات حضور مسجلة حتى الآن.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: SHEETS & SETTINGS ==================== -->
+      <section class="view" id="view-settings">
+        <header class="view-header">
+          <div>
+            <span class="eyebrow">GOOGLE SHEETS & ENGINE CONFIG</span>
+            <h1>ربط Google Sheets وإعدادات المجموعات</h1>
+          </div>
+        </header>
+
+        <div class="diag-grid">
+          <div class="diag-card">
+            <h3>ربط Google Sheet المباشر</h3>
+            <p class="diag-desc">
+              كل مجموعة تتسجل في ورقة منفصلة داخل ملف Google Sheet مع منع تكرار الحضور في نفس المحاضرة.
+            </p>
+            <div class="input-group" style="margin-bottom: 12px;">
+              <label for="inputSheetUrl">رابط Web App من Google Apps Script</label>
+              <input id="inputSheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" dir="ltr" />
+            </div>
+            <div class="header-actions">
+              <button id="btnTestSheet" class="btn-cyan" type="button">حفظ واختبار الربط</button>
+              <button id="btnCopyScript" class="btn-ghost" type="button">نسخ كود Apps Script</button>
+            </div>
+            <p id="sheetDiagMsg" class="muted-note" style="margin-top: 10px;"></p>
+          </div>
+
+          <div class="diag-card">
+            <h3>تخصيص المجموعات الثلاث ومدة الثبات</h3>
+            <p class="diag-desc">عدّل أسماء المجموعات الثلاث واضبط مدة الثبات للتعرف التلقائي.</p>
+
+            <div class="groups-dark-grid">
+              <input id="inGroup1" type="text" value="المجموعة 1" />
+              <input id="inGroup2" type="text" value="المجموعة 2" />
+              <input id="inGroup3" type="text" value="المجموعة 3" />
+            </div>
+            <button id="btnSaveGroups" class="btn-ghost full-w" style="margin-top: 10px;" type="button">
+              حفظ أسماء المجموعات
+            </button>
+
+            <div class="range-group">
+              <div class="range-top">
+                <label for="rangeHold">مدة الثبات للتعرف التلقائي</label>
+                <code id="lblHold">4s</code>
+              </div>
+              <input id="rangeHold" type="range" min="2" max="8" step="1" value="4" />
+            </div>
+
+            <div class="range-group">
+              <div class="range-top">
+                <label for="rangeThreshold">عتبة التشابه (SFace)</label>
+                <code id="lblThreshold">0.36</code>
+              </div>
+              <input id="rangeThreshold" type="range" min="0.20" max="0.70" step="0.01" value="0.363" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="hud-toast hidden" id="hudToast"></div>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>

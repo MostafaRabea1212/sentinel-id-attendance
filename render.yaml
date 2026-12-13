@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: sentinel-id-attendance
+    runtime: python
+    plan: free
+    buildCommand: >-
+      mkdir -p models &&
+      ([ -f models/sface.onnx ] || curl -fL -sS "https://github.com/opencv/opencv_zoo/raw/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx" -o models/sface.onnx) &&
+      pip install --no-cache-dir -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: NO_BROWSER
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: PYTHONDONTWRITEBYTECODE
+        value: "1"

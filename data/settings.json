@@ -1,0 +1,12 @@
+{
+  "threshold": 0.363,
+  "hold_seconds": 4,
+  "groups": [
+    "المجموعة 1",
+    "المجموعة 2",
+    "المجموعة 3"
+  ],
+  "current_group": "المجموعة 1",
+  "current_lecture": "المحاضرة 1",
+  "google_sheet_url": ""
+}
